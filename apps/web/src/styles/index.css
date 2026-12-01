@@ -17,6 +17,34 @@
   body {
     @apply bg-ivory text-charcoal font-sans antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Thin, warm scrollbar - part of the paper-and-gold language. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(176, 138, 69, 0.55) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(176, 138, 69, 0.45);
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(176, 138, 69, 0.72);
+    background-clip: content-box;
   }
 
   ::selection {
@@ -46,7 +74,7 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 font-sans text-[12px] font-semibold uppercase tracking-widest2 transition-colors duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 font-sans text-[12px] font-semibold uppercase tracking-widest2 transition duration-300 hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .btn-solid {
@@ -54,7 +82,24 @@
   }
 
   .btn-gold {
-    @apply btn bg-gold text-forest-dark hover:bg-gold-deep hover:text-ivory;
+    @apply btn text-forest-dark hover:text-forest-dark;
+    background-image: linear-gradient(
+      115deg,
+      #a57e3c 0%,
+      #c8a565 42%,
+      #b08a45 58%,
+      #9c7738 100%
+    );
+    background-size: 220% 100%;
+    background-position: 0% 0;
+    transition:
+      background-position 0.7s ease,
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .btn-gold:hover {
+    background-position: 100% 0;
   }
 
   .btn-outline {
@@ -103,5 +148,73 @@
   /* Safe-area padding for fixed bottom UI on notched phones */
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Outlined display type: the "ghost" wordmarks used as section watermarks. */
+  .text-outline-light {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(247, 243, 234, 0.18);
+  }
+
+  .text-outline-forest {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(23, 37, 29, 0.16);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Infinite editorial marquee. The track holds two identical copies, so a
+     -50% translation loops seamlessly at any width. */
+  .marquee-track {
+    animation: bandhan-marquee var(--marquee-duration, 60s) linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-track--reverse {
+    animation-direction: reverse;
+  }
+
+  .marquee-pause:hover .marquee-track,
+  .marquee-pause:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+  }
+}
+
+@keyframes bandhan-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }

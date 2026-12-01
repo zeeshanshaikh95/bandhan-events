@@ -60,12 +60,16 @@ export default function LocationSection({
       </div>
 
       <Reveal delay={0.15}>
-        <div className="border border-forest/15 bg-cream p-2">
+        <div className="group relative border border-forest/20 bg-cream p-2">
+          <span aria-hidden="true" className="pointer-events-none absolute -left-px -top-px z-10 h-5 w-5 border-l border-t border-gold" />
+          <span aria-hidden="true" className="pointer-events-none absolute -right-px -top-px z-10 h-5 w-5 border-r border-t border-gold" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px z-10 h-5 w-5 border-b border-l border-gold" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px z-10 h-5 w-5 border-b border-r border-gold" />
           <div className="aspect-[4/3] w-full overflow-hidden">
             <iframe
               title={`Map showing ${settings.brand.name}, ${settings.formattedAddress}`}
               src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-              className="h-full w-full border-0 grayscale-[35%]"
+              className="h-full w-full border-0 grayscale-[45%] transition duration-700 group-hover:grayscale-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

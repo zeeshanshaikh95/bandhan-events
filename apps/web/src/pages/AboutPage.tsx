@@ -22,7 +22,7 @@ export default function AboutPage() {
         eyebrow="Know Bandhan"
         title="A New Home for Timeless Celebrations"
         lede="Bandhan Events is building a new destination for celebrations in Mumbai — combining event decoration, venue experiences and hospitality."
-        image={images.decorSetting}
+        image={images.galleryFloralChandelierBackdrop}
         breadcrumbs={crumbs}
       />
 
@@ -54,7 +54,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-5">
             <Reveal delay={0.15}>
-              <SmartImage image={images.decorFloral} className="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <SmartImage image={images.galleryWeddingFloralStage} className="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" />
             </Reveal>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function AboutPage() {
               label: "Banquet & Catering",
               title: "Your Celebration, Our Space",
               copy: "A vegetarian banquet venue in Mulund West with catering for weddings, gatherings and prayer meetings.",
-              image: images.banquetHall,
+              image: images.venueHall,
             },
           ].map((d, i) => (
             <Reveal key={d.to} delay={i * 0.1}>

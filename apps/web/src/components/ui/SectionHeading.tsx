@@ -1,4 +1,6 @@
+import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
+import SplitWords from "@/components/ui/SplitWords";
 import { cn } from "@/utils/cn";
 
 interface SectionHeadingProps {
@@ -13,7 +15,8 @@ interface SectionHeadingProps {
 
 /**
  * Editorial section heading: gold eyebrow + serif title + optional lede.
- * The single place that defines typographic rhythm for section openers.
+ * The title is set word by word so every section opens with the same quiet
+ * ceremony instead of the usual fade-in.
  */
 export default function SectionHeading({
   eyebrow,
@@ -26,6 +29,7 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   const Heading = as;
   const centered = align === "center";
+  const reduced = useReducedMotion();
 
   return (
     <Reveal className={cn(centered && "text-center", className)}>
@@ -34,18 +38,29 @@ export default function SectionHeading({
       )}
       <Heading
         className={cn(
-          "mt-3 font-serif text-4xl leading-[1.08] font-medium tracking-tight sm:text-5xl",
+          "mt-3 text-balance font-serif text-4xl font-medium leading-[1.06] tracking-tight sm:text-5xl",
           tone === "dark" ? "text-forest" : "text-ivory"
         )}
       >
-        {title}
+        <SplitWords text={title} delay={0.08} />
       </Heading>
       {(lede || centered) && (
         <>
-          <span
-            aria-hidden="true"
-            className={cn("mt-6 block h-px w-12 bg-gold/60", centered && "mx-auto")}
-          />
+          {reduced ? (
+            <span
+              aria-hidden="true"
+              className={cn("mt-6 block h-px w-12 bg-gold/60", centered && "mx-auto")}
+            />
+          ) : (
+            <motion.span
+              aria-hidden="true"
+              className={cn("mt-6 block h-px w-12 origin-left bg-gold/60", centered && "mx-auto")}
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            />
+          )}
           {lede && (
             <p
               className={cn(

@@ -61,7 +61,7 @@ export const eventCategories: EventCategory[] = [
     title: "Weddings",
     description:
       "Complete wedding celebrations — decor, venue and catering planned around your rituals and your guests.",
-    image: images.coupleIndian,
+    image: images.galleryWeddingFloralStage,
     division: "both",
     whatsappMessageKey: "general",
   },
@@ -70,7 +70,7 @@ export const eventCategories: EventCategory[] = [
     title: "Engagements",
     description:
       "Intimate or grand engagement ceremonies hosted and styled with care.",
-    image: images.coupleHands,
+    image: images.galleryWeddingPinkFloralStage,
     division: "banquet",
     whatsappMessageKey: "banquet",
   },
@@ -79,7 +79,7 @@ export const eventCategories: EventCategory[] = [
     title: "Social Celebrations",
     description:
       "Birthdays, anniversaries and family gatherings celebrated in style.",
-    image: images.celebrationDance,
+    image: images.galleryBirthdayRoseGoldStage,
     division: "banquet",
     whatsappMessageKey: "banquet",
   },
@@ -88,7 +88,7 @@ export const eventCategories: EventCategory[] = [
     title: "Corporate Events",
     description:
       "Conferences, launches and corporate gatherings managed end to end.",
-    image: images.corporateConference,
+    image: images.galleryCorporateGalaStage,
     division: "both",
     whatsappMessageKey: "general",
   },
@@ -106,26 +106,23 @@ export const eventCategories: EventCategory[] = [
     title: "Special Occasions",
     description:
       "Every milestone deserves a setting — tell us the occasion and we'll shape the evening.",
-    image: images.celebrationSparkler,
+    image: images.galleryFloralChandelierBackdrop,
     division: "both",
     whatsappMessageKey: "general",
   },
 ];
 
-/** Venue gallery for the banquet page + home preview. */
-// TODO: Replace with actual Bandhan Events venue photography.
+/** The actual venue in Mulund West. */
 export const venueGallery: SiteImage[] = [
-  images.banquetHall,
-  images.diningFine,
-  images.diningHall,
-  images.banquetSetup,
-  images.diningTable,
-  images.decorSetting,
+  images.venueHall,
+  images.venueStage,
+  images.venueCatering,
+  images.venueHallWide,
 ];
 
 /** Chef / catering visuals used on the banquet page. */
 export const cateringImages = {
-  primary: images.chefPlating,
-  secondary: images.diningFine,
-  tertiary: images.diningTable,
+  primary: images.venueCatering,
+  secondary: images.venueHall,
+  tertiary: images.venueStage,
 } as const;

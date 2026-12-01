@@ -125,13 +125,21 @@ export default function GalleryGrid({ limit, showFilter = true }: GalleryGridPro
         className="mt-8 columns-2 gap-4 sm:columns-3 [column-fill:_balance]"
       >
         {items.map((item, i) => (
-          <button
+          <motion.button
             key={`${item.src}-${i}`}
             ref={(node) => { thumbRefs.current[i] = node; }}
             type="button"
             onClick={() => setLightbox(i)}
             aria-label={`View larger: ${item.alt}`}
             className="group mb-4 block w-full break-inside-avoid text-left"
+            initial={reduced ? false : { opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{
+              duration: 0.7,
+              delay: reduced ? 0 : Math.min(i, 8) * 0.04,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             {/*
               Each frame takes the photograph's own proportions. The supplied
@@ -143,7 +151,7 @@ export default function GalleryGrid({ limit, showFilter = true }: GalleryGridPro
               is what keeps the columns from jumping as images arrive.
             */}
             <div
-              className="w-full"
+              className="relative w-full overflow-hidden"
               style={{
                 aspectRatio: `${getSize(item).width} / ${getSize(item).height}`,
               }}
@@ -151,16 +159,27 @@ export default function GalleryGrid({ limit, showFilter = true }: GalleryGridPro
               <SmartImage
                 image={item}
                 className="h-full w-full"
-                imgClassName="transition duration-700 group-hover:scale-[1.03]"
+                imgClassName="transition duration-700 group-hover:scale-[1.04]"
                 sizes="(min-width: 768px) 33vw, 50vw"
               />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-wine-dark/60 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              >
+                <span className="font-sans text-[8px] font-semibold uppercase tracking-[0.28em] text-ivory/80">
+                  {item.category}
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-ivory/50 font-serif text-lg leading-none text-ivory">
+                  +
+                </span>
+              </span>
             </div>
             {item.caption && (
               <span className="mt-2 block font-serif text-sm italic text-charcoal-muted/80">
                 {item.caption}
               </span>
             )}
-          </button>
+          </motion.button>
         ))}
       </div>
 
@@ -221,7 +240,7 @@ export default function GalleryGrid({ limit, showFilter = true }: GalleryGridPro
                 className="max-h-[80vh] w-auto max-w-full object-contain"
               />
               {items[lightbox].caption && (
-                <figcaption className="mt-4 text-center font-serif text-lg italic text-ivory/85">
+                <figcaption className="mt-4 text-center font-serif text-lg italic text-ivory/90">
                   {items[lightbox].caption}
                 </figcaption>
               )}

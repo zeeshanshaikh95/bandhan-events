@@ -823,6 +823,62 @@ export const imageManifest: ImageManifest = {
       }
     ]
   },
+  "/images/venue-catering.webp": {
+    "width": 1080,
+    "height": 1350,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/venue-catering-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/images/venue-catering-800.webp"
+      }
+    ]
+  },
+  "/images/venue-hall-wide.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/venue-hall-wide-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/images/venue-hall-wide-800.webp"
+      }
+    ]
+  },
+  "/images/venue-hall.webp": {
+    "width": 1080,
+    "height": 1350,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/venue-hall-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/images/venue-hall-800.webp"
+      }
+    ]
+  },
+  "/images/venue-stage.webp": {
+    "width": 1080,
+    "height": 1350,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/venue-stage-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/images/venue-stage-800.webp"
+      }
+    ]
+  },
   "/images/wedding-floral-stage-loveseat.webp": {
     "width": 1122,
     "height": 1402,

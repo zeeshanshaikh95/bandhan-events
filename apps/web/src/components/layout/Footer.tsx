@@ -1,25 +1,24 @@
 import { Link } from "react-router-dom";
-import { Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
 import { navLinks } from "@/config/site";
 import { useBusinessSettings, useWhatsApp, whatsappMessages } from "@/providers/SettingsProvider";
 import Logo from "@/components/ui/Logo";
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  // Contact details live in the database and are editable from the dashboard.
   const settings = useBusinessSettings();
   const whatsapp = useWhatsApp();
   const whatsappHref = whatsapp(whatsappMessages.general);
 
   return (
-    <footer className="bg-forest text-ivory">
-      <div className="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
+    <footer className="relative overflow-hidden border-t border-ivory/10 bg-forest text-ivory">
+      <div className="container-site relative grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
         {/* Brand */}
         <div className="lg:col-span-4">
           <Logo variant="light" className="h-16 w-auto" />
           <p className="eyebrow-light mt-6">{settings.brand.tagline}</p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/70">
-            Event decoration, banquet and catering in Mulund West, Mumbai — two
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/60">
+            Event decoration, banquet and catering in Mulund West, Mumbai - two
             crafts, one promise: celebrations crafted with meaning.
           </p>
           <div className="mt-6 flex items-center gap-3">
@@ -28,7 +27,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Bandhan Events on Instagram (opens in new tab)"
-              className="border border-ivory/25 p-2.5 text-ivory transition hover:border-gold-soft hover:text-gold-soft"
+              className="border border-ivory/20 p-2.5 text-ivory transition hover:border-gold-soft hover:text-gold-soft"
             >
               <Instagram className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -38,7 +37,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with Bandhan Events on WhatsApp (opens in new tab)"
-                className="border border-ivory/25 p-2.5 text-ivory transition hover:border-gold-soft hover:text-gold-soft"
+                className="border border-ivory/20 p-2.5 text-ivory transition hover:border-gold-soft hover:text-gold-soft"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -56,7 +55,7 @@ export default function Footer() {
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="link-underline text-sm text-ivory/80 transition hover:text-ivory"
+                  className="link-underline text-sm text-ivory/75 transition hover:text-ivory"
                 >
                   {link.label}
                 </Link>
@@ -70,7 +69,7 @@ export default function Footer() {
           <p className="font-sans text-[11px] font-semibold uppercase tracking-label text-gold-soft">
             Visit Us
           </p>
-          <address className="mt-5 flex gap-3 not-italic text-sm leading-relaxed text-ivory/80">
+          <address className="mt-5 flex gap-3 not-italic text-sm leading-relaxed text-ivory/75">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-soft" aria-hidden="true" />
             <span>
               {settings.brand.name}
@@ -78,17 +77,14 @@ export default function Footer() {
               {settings.address.street},<br />
               {settings.address.locality},<br />
               {settings.address.area},<br />
-              {settings.address.city} – {settings.address.postalCode}
+              {settings.address.city} - {settings.address.postalCode}
             </span>
           </address>
-          <ul className="mt-5 space-y-2.5 text-sm text-ivory/80">
+          <ul className="mt-5 space-y-2.5 text-sm text-ivory/75">
             <li className="flex items-center gap-3">
               <Phone className="h-4 w-4 shrink-0 text-gold-soft" aria-hidden="true" />
               {settings.phoneHref ? (
-                <a
-                  href={settings.phoneHref}
-                  className="link-underline transition hover:text-ivory"
-                >
+                <a href={settings.phoneHref} className="link-underline transition hover:text-ivory">
                   {settings.contact.phoneDisplay}
                 </a>
               ) : (
@@ -112,14 +108,21 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-ivory/10">
-        <div className="container-site flex flex-col items-center justify-between gap-3 py-5 text-[12px] text-ivory/55 sm:flex-row">
+      <div className="relative border-t border-ivory/10">
+        <div className="container-site flex flex-col items-center justify-between gap-4 py-5 text-[12px] text-ivory/50 sm:flex-row">
           <p>
-            © {year} {settings.brand.name}. All rights reserved.
+            &copy; {year} {settings.brand.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <p>{settings.formattedAddress}</p>
-            {/* Staff entry point — /admin is disallowed in robots.txt and noindexed. */}
+            <p className="hidden sm:block">{settings.formattedAddress}</p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="inline-flex items-center gap-1.5 uppercase tracking-[0.18em] transition hover:text-gold-soft"
+            >
+              Back to top
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
             <Link to="/admin/login" className="link-underline transition hover:text-ivory">
               Login as admin
             </Link>

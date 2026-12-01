@@ -18,7 +18,7 @@ export default function GalleryPage() {
         eyebrow="Gallery"
         title="Our Work, Up Close"
         lede="Decor, weddings, banquet evenings, celebrations and corporate gatherings — photographed across our events."
-        image={images.decorTable}
+        image={images.galleryWeddingPinkFloralStage}
         breadcrumbs={crumbs}
       />
 

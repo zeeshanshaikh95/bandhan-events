@@ -32,7 +32,7 @@ export const decoratorServices: DecoratorService[] = [
     description:
       "Complete wedding decoration planned around your traditions — from the first haldi to the final vidaai, every corner styled with intention.",
     points: ["Theme & palette planning", "Full-venue styling", "Family function decor"],
-    image: images.coupleHands,
+    image: images.galleryWeddingPinkFloralStage,
   },
   {
     id: "stage-design",
@@ -41,7 +41,7 @@ export const decoratorServices: DecoratorService[] = [
     description:
       "Custom-designed stages that anchor your celebration — built, dressed and lit to become the focal point of every photograph.",
     points: ["Custom stage fabrication", "Backdrops & panels", "Seating & staging plans"],
-    image: images.decorStage,
+    image: images.galleryWeddingFloralStage,
   },
   {
     id: "floral-styling",
@@ -50,7 +50,7 @@ export const decoratorServices: DecoratorService[] = [
     description:
       "Fresh and artificial floral work, selected and arranged to suit the season, the venue and the mood of your occasion.",
     points: ["Fresh flower decor", "Floral arches & pathways", "Boutonnieres & garlands"],
-    image: images.decorFloral,
+    image: images.galleryFloralChandelierBackdrop,
   },
   {
     id: "venue-styling",
@@ -59,7 +59,7 @@ export const decoratorServices: DecoratorService[] = [
     description:
       "Entrances, walkways, dining areas and photo corners — the whole venue dressed so guests feel the celebration from the moment they arrive.",
     points: ["Entrance & welcome decor", "Photo booth & corners", "Table & seating styling"],
-    image: images.decorSetting,
+    image: images.galleryBanquetEntrance,
   },
   {
     id: "lighting-ambience",
@@ -68,7 +68,7 @@ export const decoratorServices: DecoratorService[] = [
     description:
       "Thoughtful lighting design that flatters the decor, guides the evening and gives every space its own atmosphere.",
     points: ["Warm & ambient lighting", "Fairy & festoon work", "Stage & spot lighting"],
-    image: images.lightAmbience,
+    image: images.galleryBirthdayNeonGlow,
   },
   {
     id: "mandap-setup",
@@ -77,7 +77,7 @@ export const decoratorServices: DecoratorService[] = [
     description:
       "Traditional and contemporary mandap designs, erected with care and completed on schedule for your muhurat.",
     points: ["Traditional & modern mandaps", "Complete wedding setup", "On-time installation"],
-    image: images.decorArch,
+    image: images.galleryBlossomStageBackdrop,
   },
   {
     id: "corporate-social",
@@ -86,7 +86,7 @@ export const decoratorServices: DecoratorService[] = [
     description:
       "Decor for launches, conferences, anniversaries and private celebrations — professional, punctual and polished.",
     points: ["Corporate branding & staging", "Anniversaries & birthdays", "Community gatherings"],
-    image: images.corporateStage,
+    image: images.galleryCorporateGalaStage,
   },
 ];
 
@@ -98,18 +98,17 @@ export const decoratorTransformation = {
   description:
     "Every venue holds potential. Our team plans, builds and styles until the space matches the celebration imagined for it.",
   before: images.decorOutdoor,
-  after: images.decorStage,
+  after: images.galleryWeddingFloralStage,
 };
 
 /** Real-work gallery shown on the decorator page. */
-// TODO: Replace with actual Bandhan Events work photos.
 export const decoratorGallery: SiteImage[] = [
-  images.decorStage,
-  images.decorArch,
-  images.decorFloral,
-  images.decorTable,
-  images.decorSetting,
-  images.decorCeremony,
-  images.decorBouquet,
-  images.lightAmbience,
+  images.galleryWeddingFloralStage,
+  images.galleryBanquetEntrance,
+  images.galleryFloralChandelierBackdrop,
+  images.galleryWeddingPinkFloralStage,
+  images.galleryBlossomStageBackdrop,
+  images.galleryBirthdayRoseGoldStage,
+  images.galleryCorporateGalaStage,
+  images.galleryFloralTower,
 ];

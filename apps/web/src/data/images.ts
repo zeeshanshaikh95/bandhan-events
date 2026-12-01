@@ -51,14 +51,39 @@ const img = (
 ): SiteImage => ({ src, alt, width, height });
 
 export const images = {
-  hero: img("/images/hero.webp", "Elegant banquet hall dressed for an evening celebration"),
+  hero: img(
+    "/images/wedding-pink-floral-stage.webp",
+    "Wedding stage with a pink blossom backdrop, floral arches and a sofa for the couple",
+    1200,
+    800
+  ),
 
-  // Decorator work
-  decorStage: img("/images/decor-stage.webp", "Wedding stage design with warm ambient lighting"),
-  decorArch: img("/images/decor-arch.webp", "Floral wedding arch set in an outdoor ceremony"),
-  decorFloral: img("/images/decor-floral.webp", "Fresh floral styling in soft seasonal tones"),
+  // Decorator work - fronted by client-supplied photography where possible
+  decorStage: img(
+    "/images/wedding-floral-stage-loveseat.webp",
+    "Floral wedding stage dressed with pink and white blossoms and an ornate loveseat",
+    1122,
+    1402
+  ),
+  decorArch: img(
+    "/images/wedding-floral-stage-loveseat.webp",
+    "Blossom-covered wedding stage with a hanging floral arch",
+    1122,
+    1402
+  ),
+  decorFloral: img(
+    "/images/decor-pink-floral-tower.webp",
+    "Tall pink and white floral installation with trailing greenery",
+    1122,
+    1402
+  ),
   decorTable: img("/images/decor-table.webp", "Wedding table decor with florals and candles"),
-  decorSetting: img("/images/decor-setting.webp", "Fine table setting styled for a celebration"),
+  decorSetting: img(
+    "/images/banquet-entrance-drape.webp",
+    "Draped venue entrance with white and gold curtains and floral arrangements",
+    1200,
+    675
+  ),
   decorCeremony: img("/images/decor-ceremony.webp", "Ceremony aisle and seating dressed for a wedding"),
   decorBouquet: img("/images/decor-bouquet.webp", "Hand-tied bridal bouquet in muted tones"),
   decorOutdoor: img("/images/decor-outdoor.webp", "Open-air venue styled for an evening function"),
@@ -73,12 +98,48 @@ export const images = {
   coupleIndian: img("/images/couple-indian.webp", "Indian couple at their wedding ceremony"),
 
   // Banquet & catering
-  diningFine: img("/images/dining-1.webp", "Elegant dining room set for a hosted dinner"),
+  diningFine: img(
+    "/images/banquet-luxury-buffet.webp",
+    "Buffet counters dressed in black linen along a draped banquet hall",
+    1092,
+    1440
+  ),
   diningHall: img("/images/dining-2.webp", "Banquet dining space arranged for guests"),
   diningTable: img("/images/dining-3.webp", "Celebration table laid with dinner service"),
   chefPlating: img("/images/chef-1.webp", "Chef plating a dish in the event kitchen"),
-  banquetHall: img("/images/banquet-1.webp", "Banquet hall interior prepared for an event"),
+  banquetHall: img(
+    "/images/banquet-golden-theatre-seating.webp",
+    "Golden draped banquet hall arranged with theatre seating and a chandelier",
+    1122,
+    1402
+  ),
   banquetSetup: img("/images/banquet-2.webp", "Banquet seating arranged for a family function"),
+
+  // The actual venue in Mulund West (frames from the venue reel)
+  venueHall: img(
+    "/images/venue-hall.webp",
+    "Banquet hall in Mulund West dressed with a floral stage, gold chairs and warm chandelier lighting",
+    1080,
+    1350
+  ),
+  venueHallWide: img(
+    "/images/venue-hall-wide.webp",
+    "Wide view of the banquet hall with its floral stage and rows of gold chairs",
+    1200,
+    800
+  ),
+  venueStage: img(
+    "/images/venue-stage.webp",
+    "Floral stage and loveseat at the banquet venue in Mulund West",
+    1080,
+    1350
+  ),
+  venueCatering: img(
+    "/images/venue-catering.webp",
+    "Chef serving from the buffet at the banquet venue in Mulund West",
+    1080,
+    1350
+  ),
 
   // Events
   celebrationSparkler: img("/images/celebration-1.webp", "Guests celebrating with sparklers at an event"),

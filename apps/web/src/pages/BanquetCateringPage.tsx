@@ -32,7 +32,7 @@ export default function BanquetCateringPage() {
         eyebrow="Banquet & Catering"
         title="Your Celebration, Our Space"
         lede={venueIntro.description}
-        image={images.banquetHall}
+        image={images.venueHallWide}
         breadcrumbs={crumbs}
       />
 

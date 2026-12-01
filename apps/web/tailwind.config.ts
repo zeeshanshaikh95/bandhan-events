@@ -28,6 +28,13 @@ export default {
           DEFAULT: "#20211F", // body text
           muted: "#4A4B47",
         },
+        // Deep wine, used only for ceremonial moments (curtain, hero veil).
+        // Keeps the palette from reading like a generic luxury template.
+        wine: {
+          DEFAULT: "#3C1A22",
+          dark: "#251015",
+          soft: "#5A2C36",
+        },
       },
       fontFamily: {
         serif: [
@@ -60,6 +67,27 @@ export default {
         // Faint woven-paper texture used behind editorial sections (pure CSS, zero requests)
         "paper-grain":
           "radial-gradient(rgba(23,37,29,0.035) 1px, transparent 1px)",
+        "gold-sheen":
+          "linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.38) 50%, transparent 75%)",
+      },
+      keyframes: {
+        "spin-slow": {
+          to: { transform: "rotate(360deg)" },
+        },
+        "float-y": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-9px)" },
+        },
+        "cue-drop": {
+          "0%": { transform: "translateY(-120%)" },
+          "60%": { transform: "translateY(120%)" },
+          "100%": { transform: "translateY(120%)" },
+        },
+      },
+      animation: {
+        "spin-slow": "spin-slow 32s linear infinite",
+        "float-y": "float-y 7s ease-in-out infinite",
+        "cue-drop": "cue-drop 2.6s cubic-bezier(0.65,0,0.35,1) infinite",
       },
     },
   },
