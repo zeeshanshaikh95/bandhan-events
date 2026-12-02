@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#17251D"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" fill="#B08A45">B</text>
+  <g transform="translate(32 32) scale(0.42) translate(-60 -60)" fill="none" stroke="#D6C19A">
+    <circle cx="60" cy="60" r="55" stroke-opacity=".3" stroke-width="1.6"/>
+    <path d="M60 22v76" stroke-opacity=".4" stroke-width="1.8"/>
+    <path d="M60 60C42 42 24 48 24 60s18 18 36 0 36-18 36 0-18 18-36 0Z" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M60 52l4.5 8-4.5 8-4.5-8Z" fill="#D6C19A" stroke="none"/>
+  </g>
 </svg>

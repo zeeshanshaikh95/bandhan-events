@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowUp, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, BookOpen, Instagram, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import { navLinks } from "@/config/site";
 import { useBusinessSettings, useWhatsApp, whatsappMessages } from "@/providers/SettingsProvider";
 import Logo from "@/components/ui/Logo";
+import Monogram from "@/components/ui/Monogram";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -16,11 +17,24 @@ export default function Footer() {
         {/* Brand */}
         <div className="lg:col-span-4">
           <Logo variant="light" className="h-16 w-auto" />
-          <p className="eyebrow-light mt-6">{settings.brand.tagline}</p>
+          <div className="mt-6 flex items-center gap-3">
+            <Monogram className="h-5 w-5 shrink-0 text-gold-soft/80" />
+            <p className="eyebrow-light">{settings.brand.tagline}</p>
+          </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/60">
             Event decoration, banquet and catering in Mulund West, Mumbai - two
             crafts, one promise: celebrations crafted with meaning.
           </p>
+          <a
+            href="/bandhan-lookbook.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-soft transition-colors hover:text-ivory"
+          >
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            View the lookbook
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
           <div className="mt-6 flex items-center gap-3">
             <a
               href={settings.contact.instagramUrl}
@@ -114,6 +128,16 @@ export default function Footer() {
             &copy; {year} {settings.brand.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <a
+              href={settings.mapsLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition hover:text-gold-soft"
+              aria-label="Read Bandhan Events reviews on Google (opens in new tab)"
+            >
+              <Star className="h-3 w-3 fill-gold-soft text-gold-soft" aria-hidden="true" />
+              5.0 on Google
+            </a>
             <p className="hidden sm:block">{settings.formattedAddress}</p>
             <button
               type="button"

@@ -7,6 +7,7 @@ import ScrollToTop from "@/components/layout/ScrollToTop";
 import RouteFallback from "@/components/ui/RouteFallback";
 import Atmosphere from "@/components/fx/Atmosphere";
 import IntroCurtain from "@/components/fx/IntroCurtain";
+import PageTransition from "@/components/fx/PageTransition";
 
 /**
  * The public website shell. Atmosphere adds the site-wide grain and reading
@@ -17,6 +18,7 @@ export default function PublicLayout() {
     <div className="flex min-h-screen flex-col">
       <IntroCurtain />
       <Atmosphere />
+      <PageTransition />
       <ScrollToTop />
       <Header />
       <main id="main-content" className="flex-1">

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Seo from "@/components/Seo";
@@ -5,6 +6,7 @@ import PageHero from "@/components/sections/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import EnquiryForm from "@/components/sections/EnquiryForm";
+import PrivateViewing from "@/components/sections/PrivateViewing";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { useBusinessSettings, useWhatsApp, whatsappMessages } from "@/providers/SettingsProvider";
 import { images } from "@/data/images";
@@ -18,6 +20,19 @@ export default function ContactPage() {
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact" },
   ];
+
+  // Deep links from the venue sections land on the private-viewing card, not
+  // the top of the page. ScrollToTop has already reset the route, so wait a
+  // frame for the new page to paint before moving.
+  useEffect(() => {
+    if (window.location.hash !== "#private-viewing") return;
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .getElementById("private-viewing")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <>
@@ -122,7 +137,25 @@ export default function ContactPage() {
           {/* Form */}
           <div className="lg:col-span-7">
             <Reveal delay={0.15}>
-              <EnquiryForm />
+              <EnquiryForm concierge />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Private viewing */}
+      <section id="private-viewing" aria-label="Book a private venue viewing" className="bg-ivory-soft">
+        <div className="container-site grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              eyebrow="By Appointment"
+              title="See the Venue Before You Decide"
+              lede="A private walkthrough with a planner, at a time that suits your family. No obligation, no pressure."
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <Reveal delay={0.1}>
+              <PrivateViewing className="bg-ivory" />
             </Reveal>
           </div>
         </div>

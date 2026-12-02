@@ -6,9 +6,11 @@ import BusinessSplit from "@/components/sections/BusinessSplit";
 import ServiceList from "@/components/sections/ServiceList";
 import ThreadProcess from "@/components/sections/ThreadProcess";
 import WorkRibbon from "@/components/sections/WorkRibbon";
+import VenueTour from "@/components/sections/VenueTour";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import SmartImage from "@/components/ui/SmartImage";
+import ParallaxImage from "@/components/ui/ParallaxImage";
 import SplitWords from "@/components/ui/SplitWords";
 import LocationSection from "@/components/sections/LocationSection";
 import CTASection from "@/components/sections/CTASection";
@@ -54,19 +56,25 @@ export default function HomePage() {
 
             <div className="grid grid-cols-5 gap-4 lg:col-span-7">
               <Reveal delay={0.1} className="col-span-3">
-                <SmartImage
-                  image={images.galleryWeddingFloralStage}
-                  className="aspect-[4/5]"
-                  sizes="(min-width: 1024px) 34vw, 55vw"
-                />
+                <div className="relative">
+                  <SmartImage
+                    image={images.galleryWeddingFloralStage}
+                    className="aspect-[4/5]"
+                    sizes="(min-width: 1024px) 34vw, 55vw"
+                  />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-wine-dark/70 to-transparent" />
+                </div>
                 <p className="mt-3 font-serif text-sm italic text-charcoal-muted/70">The stage</p>
               </Reveal>
               <Reveal delay={0.2} className="col-span-2 pt-12">
-                <SmartImage
-                  image={images.galleryFloralChandelierBackdrop}
-                  className="aspect-[3/4]"
-                  sizes="(min-width: 1024px) 22vw, 38vw"
-                />
+                <div className="relative">
+                  <SmartImage
+                    image={images.galleryFloralChandelierBackdrop}
+                    className="aspect-[3/4]"
+                    sizes="(min-width: 1024px) 22vw, 38vw"
+                  />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-wine-dark/70 to-transparent" />
+                </div>
                 <p className="mt-3 font-serif text-sm italic text-charcoal-muted/70">The details</p>
               </Reveal>
             </div>
@@ -123,19 +131,30 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Link to="/banquet-catering" className="btn btn-solid mt-8">
-                View the venue
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link to="/banquet-catering" className="btn btn-solid">
+                  View the venue
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/contact#private-viewing"
+                  className="link-underline font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-deep"
+                >
+                  Book a private viewing
+                </Link>
+              </div>
             </Reveal>
           </div>
 
           <Reveal delay={0.12}>
             <div className="relative">
               <div className="grid grid-cols-2 gap-4">
-                <SmartImage image={images.venueHall} className="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, 50vw" />
+                <div className="relative">
+                  <ParallaxImage image={images.venueHall} className="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, 50vw" />
+                  <VenueTour variant="overlay" />
+                </div>
                 <div className="mt-10 grid gap-4">
-                  <SmartImage image={images.venueStage} className="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, 50vw" />
+                  <ParallaxImage image={images.venueStage} className="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, 50vw" />
                 </div>
               </div>
             </div>

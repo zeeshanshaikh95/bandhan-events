@@ -4,9 +4,10 @@ import Seo from "@/components/Seo";
 import PageHero from "@/components/sections/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
-import SmartImage from "@/components/ui/SmartImage";
+import ParallaxImage from "@/components/ui/ParallaxImage";
 import ImageCarousel from "@/components/ui/ImageCarousel";
 import EventsShowcase from "@/components/sections/EventsShowcase";
+import VenueTour from "@/components/sections/VenueTour";
 import LocationSection from "@/components/sections/LocationSection";
 import CTASection from "@/components/sections/CTASection";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
@@ -62,7 +63,7 @@ export default function BanquetCateringPage() {
           </div>
           <div className="lg:col-span-5">
             <Reveal delay={0.15}>
-              <SmartImage image={cateringImages.secondary} className="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <ParallaxImage image={cateringImages.secondary} className="aspect-[4/5]" sizes="(min-width: 1024px) 40vw, 100vw" />
             </Reveal>
           </div>
         </div>
@@ -161,6 +162,9 @@ export default function BanquetCateringPage() {
               label="Banquet venue gallery"
               aspectClass="aspect-[4/3] sm:aspect-[16/10]"
             />
+            <div className="mt-6 flex justify-center">
+              <VenueTour label="Play the venue tour - 14 sec" />
+            </div>
           </div>
         </div>
       </section>
@@ -169,7 +173,7 @@ export default function BanquetCateringPage() {
       <section aria-labelledby="catering" className="container-site py-20 sm:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <SmartImage image={cateringImages.primary} className="aspect-[4/5] lg:aspect-[4/4.6]" sizes="(min-width: 1024px) 50vw, 100vw" />
+            <ParallaxImage image={cateringImages.primary} className="aspect-[4/5] lg:aspect-[4/4.6]" sizes="(min-width: 1024px) 50vw, 100vw" />
           </Reveal>
           <div>
             <SectionHeading
