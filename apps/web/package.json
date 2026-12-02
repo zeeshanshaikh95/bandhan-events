@@ -23,6 +23,7 @@
     "react-helmet-async": "^2.0.5",
     "react-hook-form": "^7.65.0",
     "react-router-dom": "^7.18.4",
+    "three": "^0.187.0",
     "whatwg-fetch": "^3.6.20",
     "zod": "^3.25.76"
   },
@@ -30,6 +31,7 @@
     "@types/node": "^26.6.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-legacy": "^5.4.3",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",

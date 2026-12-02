@@ -35,9 +35,9 @@ export const seoByRoute: Record<string, SeoData> = {
     path: "/decorators",
   },
   "/build-your-stage": {
-    title: "Build Your Own Stage | Stage Design Tool — Bandhan Events",
+    title: "Stage Studio | Design Your Wedding Stage in 3D — Bandhan Events",
     description:
-      "Design your own wedding or event stage online — choose the layout, backdrop, flowers, lighting and seating, preview it live and request a quotation from Bandhan Events in Mulund West, Mumbai.",
+      "Design your wedding or event stage in a live 3D studio — choose the layout, backdrop, flowers, lighting and seating, then request a quotation from Bandhan Events in Mulund West, Mumbai.",
     path: "/build-your-stage",
   },
   "/banquet-catering": {
