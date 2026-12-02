@@ -87,11 +87,14 @@ function issuesToErrors(
 export default function EnquiryForm({
   className,
   stageConfiguration,
+  stageSummary,
   defaultService,
   concierge = false,
 }: {
   className?: string;
   stageConfiguration?: StageConfiguration;
+  /** Human-readable choices for an unfinished stage design. */
+  stageSummary?: string[];
   defaultService?: string;
   concierge?: boolean;
 }) {
@@ -166,7 +169,14 @@ export default function EnquiryForm({
     // `parsed.data.message` has had its line breaks stripped by the shared
     // schema (see sanitizeMessageText) - keep the visitor's paragraphs.
     const answers = { ...parsed.data, message: sanitizeMessageText(form.message) || undefined };
-    const href = whatsapp(buildEnquiryMessage(answers));
+    const baseMessage = buildEnquiryMessage(answers);
+    const message =
+      stageSummary && stageSummary.length > 0
+        ? `${baseMessage}\n\n*Stage design so far:*\n${stageSummary
+            .map((line) => `- ${line}`)
+            .join("\n")}`
+        : baseMessage;
+    const href = whatsapp(message);
     if (!href) {
       setFormError(
         "WhatsApp is not available right now. Please use the WhatsApp button on this page instead."
@@ -208,7 +218,9 @@ export default function EnquiryForm({
           WhatsApp to reach our team.
           {stageConfiguration
             ? " Your stage configuration is included in the message."
-            : " We will reply as soon as we read it."}
+            : stageSummary && stageSummary.length > 0
+              ? " Your stage design so far is included in the message."
+              : " We will reply as soon as we read it."}
         </p>
         {handoffHref && (
           <a

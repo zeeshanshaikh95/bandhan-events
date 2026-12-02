@@ -30,6 +30,7 @@ import Reveal from "@/components/ui/Reveal";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import EnquiryForm from "@/components/sections/EnquiryForm";
 import StageScene3D from "@/components/stage/StageScene3D";
+import { useBusinessSettings } from "@/providers/SettingsProvider";
 import { cn } from "@/utils/cn";
 
 type SingleKey = "layout" | "backdrop" | "flowers" | "lighting" | "furniture";
@@ -327,6 +328,7 @@ export default function StageBuilderPage() {
   ];
 
   const reduced = useReducedMotion();
+  const settings = useBusinessSettings();
   const [choices, setChoices] = useState<Choices>({ otherDecor: [], notes: "" });
   const [activeStep, setActiveStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -371,15 +373,44 @@ export default function StageBuilderPage() {
 
   const summaryLines = useMemo(() => (config ? stageChoiceLines(config) : []), [config]);
 
-  const whatsappText = useMemo(() => {
-    if (!config) return "";
+  /** Choices made so far, readable even before all six steps are complete. */
+  const partialLines = useMemo(() => {
+    const lines: string[] = [];
+    for (const step of STUDIO_STEPS) {
+      if (step.multi) {
+        if (choices.otherDecor.length === 0) continue;
+        const labels = step.options
+          .filter((option) => choices.otherDecor.includes(option.value))
+          .map((option) => option.label);
+        lines.push(`${step.label}: ${labels.join(", ")}`);
+      } else {
+        const value = choices[step.key as SingleKey];
+        if (!value) continue;
+        const label = step.options.find((option) => option.value === value)?.label ?? value;
+        lines.push(`${step.label}: ${label}`);
+      }
+    }
+    if (choices.notes.trim()) lines.push(`Notes: ${choices.notes.trim()}`);
+    return lines;
+  }, [choices]);
+
+  const designMessage = useMemo(() => {
+    if (isComplete) {
+      return [
+        "Hi Bandhan Events, I would like a quotation for my stage.",
+        "",
+        "Stage configuration:",
+        ...summaryLines.map((line) => `- ${line.label}: ${line.value}`),
+      ].join("\n");
+    }
+    if (partialLines.length === 0) return undefined;
     return [
-      "Hi Bandhan Events, I would like a quotation for my stage.",
+      "Hi Bandhan Events, I am designing a stage and would like to discuss this direction.",
       "",
-      "Stage configuration:",
-      ...summaryLines.map((line) => `- ${line.label}: ${line.value}`),
+      "Stage design so far:",
+      ...partialLines.map((line) => `- ${line}`),
     ].join("\n");
-  }, [config, summaryLines]);
+  }, [isComplete, partialLines, summaryLines]);
 
   const missingNames = () =>
     STUDIO_STEPS.filter((step) => !done(step)).map((step) => step.label);
@@ -643,11 +674,22 @@ export default function StageBuilderPage() {
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                   <WhatsAppButton
-                    message={isComplete ? whatsappText : undefined}
-                    label={isComplete ? "Send design on WhatsApp" : "Ask on WhatsApp"}
+                    message={designMessage}
+                    label={
+                      isComplete
+                        ? "Send design on WhatsApp"
+                        : partialLines.length > 0
+                          ? "Send this design on WhatsApp"
+                          : "Ask on WhatsApp"
+                    }
                     variant="outline"
                     className="w-full"
                   />
+                  <p className="text-center text-[10px] leading-relaxed text-charcoal-muted/65">
+                    Opens a WhatsApp chat with Bandhan Events ({settings.contact.phoneDisplay}) -
+                    every choice made so far is already written in the message. Press Send there
+                    to deliver it.
+                  </p>
                 </div>
               </div>
             </aside>
@@ -689,7 +731,11 @@ export default function StageBuilderPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <EnquiryForm stageConfiguration={config} defaultService="decorator" />
+            <EnquiryForm
+              stageConfiguration={config}
+              stageSummary={!isComplete && partialLines.length > 0 ? partialLines : undefined}
+              defaultService="decorator"
+            />
           </div>
         </div>
       </section>
