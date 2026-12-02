@@ -88,6 +88,10 @@ export default function HomePage() {
                   &ldquo;Bandhan is the knot that ties two families together. We do not simply
                   decorate a room &mdash; we compose the moment your family will retell for years.&rdquo;
                 </blockquote>
+                <div className="mt-5 flex items-center gap-3">
+                  <span aria-hidden="true" className="h-px w-8 bg-gold/50" />
+                  <span className="font-serif text-base italic text-forest/60">Bandhan Events</span>
+                </div>
               </div>
               <p className="shrink-0 font-sans text-[9px] font-semibold uppercase leading-relaxed tracking-[0.24em] text-gold-deep">
                 <span lang="hi" className="text-[13px] tracking-normal">बंधन</span>
@@ -149,11 +153,13 @@ export default function HomePage() {
           <Reveal delay={0.12}>
             <div className="relative">
               <div className="grid grid-cols-2 gap-4">
-                <div className="relative">
-                  <ParallaxImage image={images.venueHall} className="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, 50vw" />
-                  <VenueTour variant="overlay" />
+                <div className="border border-gold/25 p-1.5">
+                  <div className="relative">
+                    <ParallaxImage image={images.venueHall} className="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, 50vw" />
+                    <VenueTour variant="overlay" />
+                  </div>
                 </div>
-                <div className="mt-10 grid gap-4">
+                <div className="mt-10 grid gap-4 border border-gold/25 p-1.5">
                   <ParallaxImage image={images.venueStage} className="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, 50vw" />
                 </div>
               </div>

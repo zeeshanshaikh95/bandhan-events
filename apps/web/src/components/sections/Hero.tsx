@@ -109,6 +109,16 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-3 z-10 hidden border border-ivory/10 sm:block lg:inset-5"
       />
+      <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 z-10 hidden h-5 w-5 border-l border-t border-gold-soft/50 sm:block lg:left-5 lg:top-5" />
+      <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 z-10 hidden h-5 w-5 border-r border-t border-gold-soft/50 sm:block lg:right-5 lg:top-5" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 z-10 hidden h-5 w-5 border-b border-l border-gold-soft/50 sm:block lg:bottom-5 lg:left-5" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 z-10 hidden h-5 w-5 border-b border-r border-gold-soft/50 sm:block lg:bottom-5 lg:right-5" />
+
+      <div className="absolute left-9 top-1/2 z-10 hidden -translate-y-1/2 xl:block">
+        <span className="font-sans text-[8px] font-semibold uppercase tracking-[0.4em] text-ivory/30 [writing-mode:vertical-rl]">
+          Weddings &middot; Banquet &middot; Gifting
+        </span>
+      </div>
 
       <div className="container-site relative z-10 flex flex-1 items-center pb-16 pt-32 sm:pb-20 sm:pt-36">
         <motion.div
@@ -210,6 +220,19 @@ export default function Hero() {
               </Magnetic>
             </motion.div>
 
+            <motion.div
+              className="mt-9 hidden items-center gap-3 lg:flex"
+              initial={reduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: baseDelay + 0.95 }}
+            >
+              <span className="relative block h-10 w-px overflow-hidden bg-ivory/20">
+                <span className="absolute inset-x-0 top-0 h-4 animate-cue-drop bg-gold" />
+              </span>
+              <span className="font-sans text-[8px] font-semibold uppercase tracking-[0.32em] text-ivory/40">
+                Scroll to explore
+              </span>
+            </motion.div>
           </div>
 
           {/* Rotating invitation seal */}

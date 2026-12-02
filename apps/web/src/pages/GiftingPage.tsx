@@ -66,11 +66,15 @@ export default function GiftingPage() {
                     className="mt-8"
                   />
                 </div>
-                <SmartImage
-                  image={collection.image}
-                  className="aspect-[4/3] lg:aspect-[5/4]"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                />
+                <div className="relative border border-forest/10 p-2">
+                  <SmartImage
+                    image={collection.image}
+                    className="aspect-[4/3] lg:aspect-[5/4]"
+                    imgClassName="saturate-[.45] sepia-[.2] contrast-[1.02] brightness-[.96]"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                  />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-3 border border-gold/20" />
+                </div>
               </div>
             </Reveal>
           ))}
@@ -90,7 +94,8 @@ export default function GiftingPage() {
               <Reveal key={image.src + i} delay={i * 0.05}>
                 <SmartImage
                   image={image}
-                  className={i % 4 === 0 ? "aspect-[3/4]" : "aspect-square"}
+                  className={`${i % 4 === 0 ? "aspect-[3/4]" : "aspect-square"} border border-forest/10`}
+                  imgClassName="saturate-[.45] sepia-[.2] contrast-[1.02] brightness-[.96]"
                   sizes="(min-width: 640px) 33vw, 50vw"
                 />
               </Reveal>

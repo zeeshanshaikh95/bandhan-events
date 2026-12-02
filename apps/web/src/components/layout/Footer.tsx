@@ -12,7 +12,7 @@ export default function Footer() {
   const whatsappHref = whatsapp(whatsappMessages.general);
 
   return (
-    <footer className="relative overflow-hidden border-t border-ivory/10 bg-forest text-ivory">
+    <footer className="relative overflow-hidden border-t border-gold/25 bg-forest text-ivory">
       <div className="container-site relative grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
         {/* Brand */}
         <div className="lg:col-span-4">
