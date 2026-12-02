@@ -107,8 +107,7 @@ function StepSection({
 export default function StageBuilderPage() {
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: "Decorators", path: "/decorators" },
-    { name: "Build Your Own Stage", path: "/build-your-stage" },
+    { name: "Stage Studio", path: "/build-your-stage" },
   ];
 
   const [choices, setChoices] = useState<Choices>({
