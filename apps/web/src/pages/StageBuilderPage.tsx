@@ -669,10 +669,6 @@ export default function StageBuilderPage() {
                 </div>
 
                 <div className="mt-4 grid gap-2">
-                  <button type="button" onClick={() => goToQuotation()} className="btn btn-solid w-full">
-                    Request quotation
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
                   <WhatsAppButton
                     message={designMessage}
                     label={
@@ -682,7 +678,7 @@ export default function StageBuilderPage() {
                           ? "Send this design on WhatsApp"
                           : "Ask on WhatsApp"
                     }
-                    variant="outline"
+                    variant="solid"
                     className="w-full"
                   />
                   <p className="text-center text-[10px] leading-relaxed text-charcoal-muted/65">
