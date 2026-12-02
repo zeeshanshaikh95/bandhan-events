@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
@@ -13,6 +13,11 @@ type View = "front" | "angle" | "detail";
 interface StageScene3DProps {
   config: Partial<StageConfigurationLike>;
   className?: string;
+}
+
+export interface StageScene3DHandle {
+  /** Saves the current camera view as a branded PNG. Returns false if 3D failed. */
+  download: () => boolean;
 }
 
 const C = {
@@ -128,8 +133,12 @@ function flowerPositions() {
  * illustration. Choices animate into the scene; drag to orbit, use the view
  * presets to step back. Falls back to the 2D plan if WebGL is unavailable.
  */
-export default function StageScene3D({ config, className }: StageScene3DProps) {
+const StageScene3D = forwardRef<StageScene3DHandle, StageScene3DProps>(function StageScene3D(
+  { config, className },
+  ref
+) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const downloadRef = useRef<(() => boolean) | null>(null);
   const apiRef = useRef<{
     update: (value: Partial<StageConfigurationLike>) => void;
     setView: (view: View) => void;
@@ -139,6 +148,14 @@ export default function StageScene3D({ config, className }: StageScene3DProps) {
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState<View>("angle");
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      download: () => downloadRef.current?.() ?? false,
+    }),
+    []
+  );
 
   useEffect(() => {
     configRef.current = config;
@@ -151,7 +168,12 @@ export default function StageScene3D({ config, className }: StageScene3DProps) {
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false,
+        powerPreference: "high-performance",
+        preserveDrawingBuffer: true,
+      });
     } catch {
       setFailed(true);
       return;
@@ -1121,6 +1143,60 @@ export default function StageScene3D({ config, className }: StageScene3DProps) {
       camera.updateProjectionMatrix();
     };
 
+    const downloadPreview = () => {
+      renderer.render(scene, camera);
+      const source = renderer.domElement;
+      if (!source.width || !source.height) return false;
+
+      const output = document.createElement("canvas");
+      output.width = source.width;
+      output.height = source.height;
+      const context = output.getContext("2d");
+      if (!context) return false;
+      context.drawImage(source, 0, 0);
+
+      const padding = Math.round(output.width * 0.045);
+      const gradient = context.createLinearGradient(0, output.height * 0.66, 0, output.height);
+      gradient.addColorStop(0, "rgba(11,18,14,0)");
+      gradient.addColorStop(1, "rgba(11,18,14,0.9)");
+      context.fillStyle = gradient;
+      context.fillRect(0, output.height * 0.62, output.width, output.height * 0.38);
+
+      context.strokeStyle = "rgba(214,193,154,0.55)";
+      context.lineWidth = Math.max(1, output.width * 0.0012);
+      context.beginPath();
+      context.moveTo(padding, output.height - padding * 2.55);
+      context.lineTo(output.width - padding, output.height - padding * 2.55);
+      context.stroke();
+
+      context.fillStyle = "#D6C19A";
+      context.font = `600 ${Math.round(output.width * 0.015)}px Manrope, Arial, sans-serif`;
+      context.fillText(
+        "BANDHAN EVENTS  \u00b7  STAGE STUDIO",
+        padding,
+        output.height - padding * 1.8
+      );
+
+      context.fillStyle = "#F7F3EA";
+      context.font = `italic ${Math.round(output.width * 0.034)}px "Cormorant Garamond", Georgia, serif`;
+      context.fillText("The room, before the day.", padding, output.height - padding * 0.62);
+
+      output.toBlob((blob) => {
+        if (!blob) return;
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = "bandhan-stage-preview.png";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+      }, "image/png");
+
+      return true;
+    };
+    downloadRef.current = downloadPreview;
+
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
     if (observer) observer.observe(container);
     else window.addEventListener("resize", resize);
@@ -1158,6 +1234,7 @@ export default function StageScene3D({ config, className }: StageScene3DProps) {
       renderer.dispose();
       renderer.domElement.remove();
       apiRef.current = null;
+      downloadRef.current = null;
     };
     // The scene is intentionally created once. Config changes are applied via
     // the ref API above, so rebuilding the WebGL context on every click would
@@ -1229,4 +1306,6 @@ export default function StageScene3D({ config, className }: StageScene3DProps) {
       )}
     </div>
   );
-}
+});
+
+export default StageScene3D;

@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -8,6 +8,7 @@ import {
   Check,
   Columns3,
   DoorOpen,
+  Download,
   Flower2,
   PanelTop,
   RotateCcw,
@@ -29,7 +30,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import EnquiryForm from "@/components/sections/EnquiryForm";
-import StageScene3D from "@/components/stage/StageScene3D";
+import StageScene3D, { type StageScene3DHandle } from "@/components/stage/StageScene3D";
 import { useBusinessSettings } from "@/providers/SettingsProvider";
 import { cn } from "@/utils/cn";
 
@@ -329,15 +330,18 @@ export default function StageBuilderPage() {
 
   const reduced = useReducedMotion();
   const settings = useBusinessSettings();
+  const sceneRef = useRef<StageScene3DHandle>(null);
   const [choices, setChoices] = useState<Choices>({ otherDecor: [], notes: "" });
   const [activeStep, setActiveStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [downloadState, setDownloadState] = useState<"idle" | "saved" | "unavailable">("idle");
 
   const pick = (key: SingleKey, value: string) => {
     setChoices((current) => ({ ...current, [key]: value }));
     setError(null);
     setNote(null);
+    setDownloadState("idle");
   };
 
   const toggleDecor = (value: string) => {
@@ -349,6 +353,7 @@ export default function StageBuilderPage() {
     }));
     setError(null);
     setNote(null);
+    setDownloadState("idle");
   };
 
   const done = (step: StudioStep) =>
@@ -437,6 +442,7 @@ export default function StageBuilderPage() {
     setChoices({ ...look, otherDecor: [...look.otherDecor] });
     setNote("A curated look, ready to refine.");
     setError(null);
+    setDownloadState("idle");
   };
 
   const reset = () => {
@@ -444,6 +450,7 @@ export default function StageBuilderPage() {
     setActiveStep(0);
     setError(null);
     setNote(null);
+    setDownloadState("idle");
   };
 
   const next = () => {
@@ -474,7 +481,7 @@ export default function StageBuilderPage() {
                 <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px h-6 w-6 border-b border-l border-gold-soft/60" />
                 <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px h-6 w-6 border-b border-r border-gold-soft/60" />
                 <div className="relative aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-[620px]">
-                  <StageScene3D config={choices} />
+                  <StageScene3D ref={sceneRef} config={choices} />
                 </div>
               </div>
 
@@ -669,6 +676,16 @@ export default function StageBuilderPage() {
                 </div>
 
                 <div className="mt-4 grid gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDownloadState(sceneRef.current?.download() ? "saved" : "unavailable")
+                    }
+                    className="btn w-full border border-forest/25 bg-transparent text-forest hover:bg-cream"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    Download 3D preview
+                  </button>
                   <WhatsAppButton
                     message={designMessage}
                     label={
@@ -682,9 +699,11 @@ export default function StageBuilderPage() {
                     className="w-full"
                   />
                   <p className="text-center text-[10px] leading-relaxed text-charcoal-muted/65">
-                    Opens a WhatsApp chat with Bandhan Events ({settings.contact.phoneDisplay}) -
-                    every choice made so far is already written in the message. Press Send there
-                    to deliver it.
+                    {downloadState === "saved"
+                      ? "Preview saved. Attach it in the WhatsApp chat before pressing Send."
+                      : downloadState === "unavailable"
+                        ? "3D preview is unavailable in this browser - the design text is still included in the WhatsApp message."
+                        : `Save the preview first if you want to attach it. Send opens a chat with Bandhan Events (${settings.contact.phoneDisplay}); every choice is already written, and pressing Send delivers it.`}
                   </p>
                 </div>
               </div>
